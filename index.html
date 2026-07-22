@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Müjde VIP Moral & Destek Paneli 🚀</title>
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --card-bg: rgba(26, 26, 46, 0.85);
+            --primary-glow: #ff007f;
+            --secondary-glow: #00f6ff;
+            --accent-glow: #ffe600;
+            --text-color: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            background: radial-gradient(circle at center, #1f1e33 0%, #0b0c10 100%);
+        }
+
+        /* Başlangıç Tam Ekran Siyah Perde & Tıkla Butonu */
+        #welcome-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-color: #000000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        .click-container {
+            text-align: center;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+
+        .finger-icon {
+            font-size: 6rem;
+            filter: drop-shadow(0 0 20px var(--secondary-glow));
+            animation: bounceFinger 1.5s infinite alternate;
+        }
+
+        .click-text {
+            font-size: 2.2rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(255, 0, 127, 0.6);
+        }
+
+        @keyframes bounceFinger {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-15px); }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .container {
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            z-index: 2;
+            opacity: 0;
+            transition: opacity 1s ease 0.3s;
+        }
+
+        .container.visible {
+            opacity: 1;
+        }
+
+        /* Parlak Kart Tasarımı */
+        .glow-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(0, 246, 255, 0.15),
+                        inset 0 0 15px rgba(255, 0, 127, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .glow-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 30px rgba(0, 246, 255, 0.3),
+                        inset 0 0 20px rgba(255, 0, 127, 0.2);
+        }
+
+        /* Başlıklar ve Metinler */
+        h1 {
+            font-size: 2.5rem;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(45deg, var(--primary-glow), var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(255, 0, 127, 0.5);
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: var(--secondary-glow);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 1.1rem;
+            color: #d1d5db;
+        }
+
+        .highlight {
+            color: var(--accent-glow);
+            font-weight: bold;
+            text-shadow: 0 0 8px rgba(255, 230, 0, 0.6);
+        }
+
+        /* Espri & Buton Alanı */
+        .interactive-zone {
+            text-align: center;
+        }
+
+        .glow-btn {
+            background: linear-gradient(45deg, var(--primary-glow), #7928ca);
+            border: none;
+            color: white;
+            padding: 16px 32px;
+            font-size: 1.15rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 0, 127, 0.6);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .glow-btn:hover {
+            scale: 1.05;
+            box-shadow: 0 0 25px rgba(255, 0, 127, 0.9);
+        }
+
+        .btn-subtext {
+            font-size: 0.85rem;
+            font-weight: normal;
+            opacity: 0.9;
+            color: var(--accent-glow);
+        }
+
+        .meme-box {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 4px solid var(--secondary-glow);
+            border-radius: 8px;
+            display: none;
+            font-style: italic;
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--secondary-glow);
+            animation: fadeIn 0.5s ease-in-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Arkaplan Yıldız Efektleri */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 10px white;
+            animation: blink 2s infinite ease-in-out;
+            z-index: 1;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tam Ekran Başlangıç Perdesi -->
+    <div id="welcome-overlay">
+        <div class="click-container" onclick="startExperience()">
+            <div class="finger-icon">👉</div>
+            <div class="click-text">TIKLA</div>
+        </div>
+    </div>
+
+    <!-- Müzik Kaynağı: /storage/emulated/0/Alarms/müzik.mp3 -->
+    <audio id="bgMusic" loop preload="auto">
+        <source src="file:///storage/emulated/0/Alarms/m%C3%BCzik.mp3" type="audio/mpeg">
+        <source src="file:///storage/emulated/0/Alarms/müzik.mp3" type="audio/mpeg">
+        <source src="/storage/emulated/0/Alarms/müzik.mp3" type="audio/mpeg">
+        <source src="müzik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Arkaplan Yıldızlar -->
+    <div id="sparkles-container"></div>
+
+    <div class="container" id="mainContainer">
+        
+        <!-- 1. Ana Başlık Kartı -->
+        <div class="glow-card">
+            <h1>👑 MÜJDE MANİFESTO PANELS 👑</h1>
+            <p style="text-align: center; font-size: 1.2rem;">
+                Sıralamalar gelir geçer, senin <span class="highlight">potansiyelin ve enerjin</span> baki kalır!
+            </p>
+        </div>
+
+        <!-- 2. Durum Değerlendirmesi -->
+        <div class="glow-card">
+            <h2>✨ Gerçek Bir Analiz</h2>
+            <p>
+                Ortada kötü bir sonuç falan yok, gayet <span class="highlight">temiz bir başarı</span> var! 
+                Ailen "burada kal" diyebilir, sen "yeni ufuklara yelken açayım" diyebilirsin, hatta mezun seçeneği bile masada durabilir. 
+                Fikir ayrılıkları, tartışmalar bu dönemin şanındandır. Önemli olan senin ne istediğin ve kendi hayatının direksiyonunu nasıl tutacağındır.
+            </p>
+        </div>
+
+        <!-- 3. Moral & Hatırlatma -->
+        <div class="glow-card">
+            <h2>🌟 Unutmaman Gerekenler</h2>
+            <p>
+                ✔ Sen bu süreçte elinden geleni yaptın.<br>
+                ✔ Hiçbir tercih veya şehir senin değerini belirleyemez.<br>
+                ✔ Şehir dışı da olsa, burası da olsa, mezun da olsa <span class="highlight">her senaryoda kazanan sen olacaksın</span>.<br>
+                ✔ Kafanı topla, derin bir nefes al ve kendi geleceğini sakinlikle çiz!
+            </p>
+        </div>
+
+        <!-- 4. İnteraktif Espri Bölümü -->
+        <div class="glow-card interactive-zone">
+            <h2>🔥 Aile İçi / Çevre Alevlendiğinde Kullanılacak Mod</h2>
+            <p>Sana istemediğin bir fikir dayatıldığında veya biri konuyu uzattığında tıkla:</p>
+            
+            <button class="glow-btn" onclick="generateMeme()">
+                <span>🛡️ Müjde Savunma Protokolü 🛡️</span>
+                <span class="btn-subtext">(Cevap üretmek için tıkla)</span>
+            </button>
+
+            <div id="memeBox" class="meme-box"></div>
+        </div>
+
+    </div>
+
+    <script>
+        function startExperience() {
+            const overlay = document.getElementById('welcome-overlay');
+            const container = document.getElementById('mainContainer');
+            const audio = document.getElementById('bgMusic');
+
+            // Müziği oynat
+            audio.play().catch(error => {
+                console.log("Ses çalma hatası:", error);
+            });
+
+            // Perdeyi yok et, siteyi aç
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                container.classList.add('visible');
+            }, 800);
+        }
+
+        // Sabit tek cevap
+        function generateMeme() {
+            const memeBox = document.getElementById('memeBox');
+            memeBox.innerText = "Anladım... Sen gizli bir feministsin ve benim özgür tercihlerimi kısıtlamaya çalışıyorsun! 💅";
+            memeBox.style.display = 'block';
+        }
+
+        // Arkaplan Yıldız Üreteci
+        const sparklesContainer = document.getElementById('sparkles-container');
+        for (let i = 0; i < 40; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.top = Math.random() * 100 + 'vh';
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            sparklesContainer.appendChild(sparkle);
+        }
+    </script>
+</body>
+</html>
